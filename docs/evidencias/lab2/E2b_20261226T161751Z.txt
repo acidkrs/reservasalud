@@ -1,0 +1,6 @@
+== EVIDENCIA E2b · alumno=E232 · repo=acidkrs/reservasalud · rama=main · commit=4065bdb · hora=2026-12-26T16:17:51Z
+== QUÉ DEMUESTRA: Ruleset activo en el repositorio
+== ORDEN: gh api repos/{owner}/{repo}/rulesets
+
+[{"id":30566766,"name":"main protegida","target":"branch","source_type":"Repository","source":"acidkrs/reservasalud","enforcement":"active","node_id":"RRS_lACqUmVwb3NpdG9yec5aKdLPzgHSaW4","_links":{"self":{"href":"https://api.github.com/repos/acidkrs/reservasalud/rulesets/30566766"},"html":{"href":"https://github.com/acidkrs/reservasalud/rules/30566766"}},"created_at":"2026-12-26T16:47:21.266+01:00","updated_at":"2026-12-26T16:47:21.301+01:00"}]
+== CÓDIGO DE SALIDA: 0
