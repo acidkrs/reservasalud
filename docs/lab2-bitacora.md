@@ -148,6 +148,27 @@ He documentado la vulnerabilidad en un aviso de seguridad privado de GitHub (bor
 
 ## Sesión 2 (Partes D a F)
 
+### E.3 Horario: clases de equivalencia y valores límite
+
+Valores probados en `tests/caracterizacion/test_horario.py`:
+
+| Clase de equivalencia de la hora de inicio | ¿Válida o no válida? | Representante elegido |
+|---|---|---|
+| Antes de la apertura | No válida | 06:00 |
+| Dentro del horario, en múltiplos de 15 minutos | Válida | 12:30 |
+| Después del último inicio permitido | No válida | 21:00 |
+| Minuto que no es múltiplo de 15 | No válida | 10:07 |
+| Sábado o domingo | No válida | Sábado y domingo a las 10:00 |
+
+| Límite | Valor justo debajo | Valor en el límite | Valor justo encima |
+|---|---|---|---|
+| Apertura (08:00), con paso de 15 min | 07:45 (no válida) | 08:00 (válida) | 08:15 (válida) |
+| Último inicio (19:30), con paso de 15 min | 19:15 (válida) | 19:30 (válida) | 19:45 (no válida) |
+
+### E.4 La regla de las 24 horas
+
+Si ejecuto la prueba un viernes, la API rechazará la reserva para el sábado porque no admite citas en fin de semana. Si la ejecuto un martes a las 20:00 y utilizo esa misma hora para el miércoles, también rechazará la reserva por estar fuera del horario de consulta. En ambos casos, no llegaría a probar la regla de cancelación.
+
 ## Sesión 3 (Partes G y H)
 
 ## Sesión 4 (Partes I y J)
