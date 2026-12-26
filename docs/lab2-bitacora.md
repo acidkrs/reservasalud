@@ -140,11 +140,17 @@ No creo que la A refleje la situación real del código. Por un lado, tenemos un
 
 ### C.5 Vulnerabilidad y aviso privado
 
-He documentado la vulnerabilidad en un aviso de seguridad privado de GitHub (borrador). Añadiré aquí los detalles cuando esté corregida, en la Parte E.
+He documentado la vulnerabilidad en un aviso de seguridad privado de GitHub (borrador). Los detalles los he añadido una vez corregida, en la Parte E.
 
 - Severidad alta (High): Le he asignado esta severidad porque permite consultar información médica de otros pacientes sin necesidad de autenticarse.
 - Plazo de resolución: Tengo 7 días para corregirla, según el plan de ReservaSalud.
 - Detección en SonarQube: Ya aparecía entre los problemas de seguridad del apartado C.1, clasificada como Blocker.
+
+Detalle de la prueba contra mi API local, con las dos peticiones del Paso C.5 (corrección en las evidencias E7a y E7b):
+
+La primera petición devuelve una sola cita (ID 2), correspondiente al paciente cuyo teléfono se ha indicado. La segunda devuelve las tres citas (ID 1, 2 y 3), aunque pertenecen a pacientes distintos.
+
+Si fueran pacientes reales, cualquier persona podría consultar las citas de otros pacientes sin conocer sus números de teléfono, accediendo a información confidencial como la especialidad médica, el médico asignado, la fecha y el estado de las citas. Esto supondría una vulneración de la privacidad de los pacientes y podría tener consecuencias legales relacionadas con el RGPD.
 
 ## Sesión 2 (Partes D a F)
 
