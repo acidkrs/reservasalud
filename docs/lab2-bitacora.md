@@ -5,9 +5,9 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
 
 ## Sesión 1 (Partes 0 a C)
 
-Identificador de clase: En el momento de realizar el laboratorio no disponía del código E0NN asignado por el profesor, por lo que he utilizado E232 para ejecutar el script scripts/verificar_lab2.sh y generar las evidencias. Cuando disponga del identificador correcto, lo sustituiré y volveré a generar las evidencias correspondientes.
+Identificador de clase: Como todavía no dispongo del código E0NN asignado por el profesor, he utilizado provisionalmente E232 para ejecutar el script `scripts/verificar_lab2.sh` y generar las evidencias. Cuando tenga el código correcto, lo cambiaré y volveré a generar las evidencias.
 
-Entorno de trabajo: Ubuntu 22.04 con Python 3.12.12 en un entorno virtual gestionado con uv, ya que la versión de Python que incluye el sistema por defecto es la 3.10.
+Entorno de trabajo: Estoy utilizando Ubuntu 22.04 con Python 3.12.12 en un entorno virtual gestionado con uv, ya que la versión de Python que viene por defecto con esta distribución es la 3.10.
 
 ### 0.2 Versiones del equipo
 
@@ -26,11 +26,11 @@ $ docker info --format '{{.OperatingSystem}}'
 Ubuntu 22.04.1 LTS
 ```
 
-El Makefile utiliza docker compose, con espacio. Esta sintaxis corresponde a Docker Compose v2, concretamente a la versión v2.21.0 instalada en mi entorno. La versión 1.29.2 utiliza el comando docker-compose, con guion.
+El Makefile utiliza `docker compose`, con espacio, que corresponde a Docker Compose v2. En mi caso tengo instalada la versión v2.21.0. La versión 1.29.2 utiliza `docker-compose`, con guion.
 
-`make arrancar` fallaría porque el Makefile utiliza la sintaxis de Docker Compose v2. Por tanto, sería necesario instalar Docker Compose v2.
+Con la versión 1.29.2, `make arrancar` fallaría porque el Makefile está preparado para trabajar con Docker Compose v2.
 
-`docker ps` no devuelve ningún resultado porque no existe ningún contenedor con ese nombre en el entorno Docker al que estoy conectado. Estoy trabajando desde Ubuntu 22.04 sobre WSL2, con Docker 28.4.0 y Docker Compose v2.21.0.
+El comando `docker ps` no devuelve ningún contenedor con ese nombre. En mi caso estoy trabajando desde Ubuntu 22.04 sobre WSL2, con Docker 28.4.0 y Docker Compose v2.21.0.
 
 ### A.7 Política de uso de IA
 
@@ -43,37 +43,108 @@ Creo que la diferencia está en lo que se quiere evaluar en la práctica. Puedes
 
 ### B.2 Reserva de prueba y SMS
 
-Evidencia E3: [E3_20261226T164234Z.txt](evidencias/lab2/E3_20261226T164234Z.txt) (reserva, historial y SMS en Mailpit). Puertos usados: 18000 (API) y 18025 (Mailpit), que son los que publica `compose.yaml`; la guía indica 8000 y 8025.
+Evidencia E3: [E3_20261226T164234Z.txt](evidencias/lab2/E3_20261226T164234Z.txt) (reserva, historial y SMS en Mailpit). He utilizado los puertos 18000 para la API y 18025 para Mailpit, ya que son los que aparecen en `compose.yaml`, en lugar del 8000 y 8025 que indica la guía.
 
 ### B.3 Reglas de negocio
 
 **reservar**
 
-- Línea 69: Se admiten tres especialidades: cardiología (cardiologia), dermatología (dermatologia) y medicina general (medicina_general). → 422, «Especialidad desconocida»
-- Línea 71: Los datos obligatorios son el nombre del paciente (paciente) y el teléfono (telefono). Se rechaza la reserva tanto si falta alguno de estos datos como si contiene una cadena vacía (""). → 422, «Faltan datos del paciente»
-- Línea 74: El teléfono debe tener un mínimo de 9 cifras, sin contar los espacios ni el prefijo +. → 422, «Teléfono no válido»
-- Línea 76: La fecha "29/12/2026" no es válida porque no sigue el formato ISO 8601 que espera datetime.fromisoformat(). Un ejemplo válido sería "2026-12-29T10:00:00". → 422, «Fecha no válida»
-- Línea 80: La fecha y hora de la cita se comparan con la fecha y hora actuales del servidor (datetime.now()). Se rechaza cualquier reserva cuya fecha y hora sean anteriores a ese momento. → 422, «No se puede reservar en el pasado»
-- Línea 82: Se rechazan las reservas para los sábados y domingos. → 422, «La consulta no abre en fin de semana»
-- Línea 84: Las citas únicamente pueden empezar en los minutos 00, 15, 30 y 45 de cada hora. Además, los segundos deben ser exactamente 0. → 422, «Las citas empiezan cada 15 minutos»
-- Línea 86: Las citas pueden empezar entre las 08:00 y las 19:30, ambas horas incluidas. Por tanto, se permite reservar tanto a las 08:00 como a las 19:30 en punto. → 422, «Fuera del horario de consulta»
-- Líneas 99 a 111: Se devuelve el mensaje «No hay profesionales libres» cuando todos los profesionales de la especialidad solicitada tienen una cita activa con la misma fecha y hora de inicio, o cuando no hay profesionales de esa especialidad. → 409, «No hay profesionales libres»
-  - Si la Dra. Ferrer tiene una cita de 10:00 a 10:45, el código no la considera ocupada a las 10:15, porque únicamente compara si las horas de inicio coinciden, sin comprobar la duración de las citas.
+- Línea 69: Solo se admiten tres especialidades: cardiología (cardiologia), dermatología (dermatologia) y medicina general (medicina_general). → 422, «Especialidad desconocida»
+- Línea 71: Tanto el nombre del paciente (paciente) como el teléfono (telefono) son obligatorios. Si falta alguno o está vacío, no se realiza la reserva. → 422, «Faltan datos del paciente»
+- Línea 74: El teléfono debe contener al menos 9 cifras, sin contar los espacios ni el prefijo +. → 422, «Teléfono no válido»
+- Línea 76: La fecha "29/12/2026" no es válida porque `datetime.fromisoformat()` espera el formato ISO 8601. Por ejemplo, "2026-12-29T10:00:00". → 422, «Fecha no válida»
+- Línea 80: Se compara la fecha de la cita con `datetime.now()` para evitar que se puedan reservar citas en el pasado. → 422, «No se puede reservar en el pasado»
+- Línea 82: No se pueden reservar citas los sábados ni los domingos. → 422, «La consulta no abre en fin de semana»
+- Línea 84: Las citas deben empezar en los minutos 00, 15, 30 o 45, y los segundos tienen que ser 0. → 422, «Las citas empiezan cada 15 minutos»
+- Línea 86: El horario permitido es de 08:00 a 19:30. Ambas horas están incluidas. → 422, «Fuera del horario de consulta»
+- Líneas 99 a 111: Si todos los profesionales de la especialidad tienen una cita activa a la misma hora de inicio, o no hay profesionales de esa especialidad, no se puede realizar la reserva. → 409, «No hay profesionales libres»
+  - Si la Dra. Ferrer tiene una cita de 10:00 a 10:45, el código permite asignarle otra a las 10:15. El problema es que solo compara la hora de inicio de las citas y no tiene en cuenta cuánto duran.
 
 **cancelar**
 
-- Línea 149: Se devuelve un error 404 cuando no existe ninguna cita con el identificador proporcionado. → 404, «La cita no existe»
-- Línea 151: La cita debe tener el estado activa para poder cancelarse. Si tiene cualquier otro estado, se rechaza la cancelación. → 409, «La cita ya estaba cancelada»
-- Línea 153: Se rechaza la cancelación de aquellas citas cuya fecha y hora de inicio sean anteriores a la fecha y hora actuales del servidor. → 409, «La cita ya ha pasado»
-- Línea 155: La cancelación debe realizarse con un mínimo de 24 horas de antelación. Si faltan exactamente 24 horas, sí se permite cancelar, ya que la condición utiliza el operador < y no <=. → 409, «Solo se puede cancelar con 24 horas de antelación»
+- Línea 149: Si no existe una cita con ese identificador, devuelve un 404. → 404, «La cita no existe»
+- Línea 151: Solo se pueden cancelar citas que tengan el estado activa. → 409, «La cita ya estaba cancelada»
+- Línea 153: No se puede cancelar una cita cuya fecha y hora ya hayan pasado. → 409, «La cita ya ha pasado»
+- Línea 155: Se necesitan al menos 24 horas de antelación para cancelar una cita. Si faltan exactamente 24 horas en el momento de la comparación, se permite la cancelación porque se utiliza < y no <=. → 409, «Solo se puede cancelar con 24 horas de antelación»
 
 ### B.4 Mapa de componentes
 
-Hay tres flechas rojas, todas ellas salen de ServicioCitas y representan sus dependencias externas: PostgreSQL, el servidor SMTP (Mailpit) y el reloj del sistema.
+Hay tres flechas rojas que salen de ServicioCitas: una hacia PostgreSQL, otra hacia el servidor SMTP (Mailpit) y otra hacia el reloj del sistema.
 
-Aunque la regla del fin de semana no necesita consultar la base de datos, el constructor de ServicioCitas intenta conectarse a PostgreSQL y crear las tablas. Si PostgreSQL no está disponible, no se puede instanciar el objeto ni ejecutar esas validaciones. Esto supone un problema de acoplamiento entre la lógica de negocio y la infraestructura.
+Para comprobar si una fecha cae en fin de semana no necesito consultar la base de datos. Sin embargo, al crear una instancia de ServicioCitas, el constructor intenta conectarse a PostgreSQL y crear las tablas. Si la base de datos no está disponible, ni siquiera puedo probar esa regla. Aquí se ve el acoplamiento que existe entre la lógica de negocio y la infraestructura.
 
-El resultado de la prueba dependería del momento en el que se ejecute. Una fecha que hoy es válida podría estar en el pasado cuando se vuelva a ejecutar la misma prueba, haciendo que falle sin haber modificado el código. Para evitarlo, habría que poder controlar la fecha y hora que utiliza el servicio durante las pruebas, en lugar de depender directamente de datetime.now().
+También hay un problema con las fechas. Una prueba que funciona hoy podría fallar dentro de unos días simplemente porque la fecha de la cita ya ha pasado. Para evitarlo, habría que poder fijar la fecha y hora durante las pruebas en lugar de utilizar directamente `datetime.now()`.
+
+### C.1 Línea base de SonarQube Cloud
+
+Evidencia E4: [E4_20261226T172411Z.txt](evidencias/lab2/E4_20261226T172411Z.txt). Proyecto `acidkrs_reservasalud`, rama `main`, commit `7569a0e`.
+
+| Medida | Valor | Qué me dice |
+|---|---|---|
+| Lines of Code | 622 | Solo 216 líneas son código de la aplicación. El resto son pruebas, scripts y configuración. |
+| Maintainability rating y número de issues | A, 0 issues | Me llama la atención que tenga una A cuando, según el enunciado, nadie se atreve a tocar el código. |
+| Technical Debt | 36 min | Los 36 minutos corresponden a los avisos de los scripts Bash, no a la aplicación. |
+| Technical Debt Ratio | 0,2 % | Es un valor muy bajo, teniendo en cuenta que la A llega hasta el 5 %. |
+| Security issues y Security Hotspots | 9 issues (E), 0 hotspots | Lo más preocupante es la vulnerabilidad de severidad alta (detalle en privado, paso C.5) y las contraseñas de PostgreSQL que aparecen en el código. |
+| Duplications | 0,0 % | Es un buen dato, pero que no haya código duplicado no significa que sea fácil de mantener. |
+
+### C.2 Ruff y complejidad ciclomática
+
+Cálculo de `cancelar`: P = 4 (cuatro `if`), V(G) = P + 1 = 5.
+
+La complejidad ciclomática es 5, por lo que necesitaría al menos cinco pruebas para comprobar estos casos:
+
+- La cita no existe.
+- La cita ya está cancelada.
+- La fecha de la cita ya ha pasado.
+- Faltan menos de 24 horas para la cita.
+- La cita se cancela correctamente.
+
+Dos de los cuatro `if` utilizan `datetime.now()`: el que comprueba si la cita ya ha pasado y el que comprueba si faltan menos de 24 horas.
+
+En ambos casos, el resultado de la prueba depende del momento en el que se ejecute. Lo ideal sería poder fijar la fecha y hora para comprobar las dos condiciones sin depender del reloj del sistema.
+
+Resultado de Ruff (`ruff check src` da un único problema, `B904` en la línea 79):
+
+| Función | V(G) según Ruff |
+|---|---|
+| `crear_tablas` | 3 |
+| `reservar` | 13 |
+| `cancelar` | 5 |
+| `historial` | 2 |
+
+Pondría un máximo de 10 porque la función reservar me ha costado más entenderla que cancelar y creo que exigir más de diez pruebas para una sola función es excesivo.
+
+### C.3 Hotspots y bus factor
+
+| Archivo | Cambios (commits) | Suma de V(G) | Cambios × V(G) |
+|---|---|---|---|
+| `src/citas_api/servicio_citas.py` | 10 | 24 | 240 |
+| `src/citas_api/main.py` | 3 | 5 | 15 |
+
+- Hotspot: `servicio_citas.py`. El resultado es 16 veces superior al de `main.py` (240 frente a 15), por lo que empezaría revisando este archivo.
+- Bus factor: Marta Ruiz hizo 8 de los 10 commits de `servicio_citas.py`, un 80 %. Si Marta se fuera, el problema sería que el resto del equipo tendría que mantener un código que apenas ha tocado y que probablemente no conoce tan bien como ella.
+- Conventional Commits: Solo 4 de los 15 mensajes siguen este formato (26,7 %):
+  - `chore: punto de partida del Lab 2`
+  - `feat(dominio): módulo agenda para la refactorización`
+  - `docs: README`
+  - `fix: cardiología dura 45 minutos`
+
+### C.4 Ratio de deuda técnica
+
+Ratio = 36 / (30 × 622) × 100 = 0,193 % ≈ 0,2 %. Coincide con el valor de `sqale_debt_ratio` de la E4.
+
+Calificación: A, al estar por debajo del 5 %.
+
+No creo que la A refleje la situación real del código. Por un lado, tenemos una función como `reservar` con una complejidad de 13. Por otro, el indicador de `servicio_citas.py` es 16 veces mayor que el de `main.py` y el 80 % de sus cambios los ha hecho una sola persona. Con estos datos entiendo que el equipo no se sienta cómodo modificando el código, aunque SonarQube le dé una A.
+
+### C.5 Vulnerabilidad y aviso privado
+
+He documentado la vulnerabilidad en un aviso de seguridad privado de GitHub (borrador). Añadiré aquí los detalles cuando esté corregida, en la Parte E.
+
+- Severidad alta (High): Le he asignado esta severidad porque permite consultar información médica de otros pacientes sin necesidad de autenticarse.
+- Plazo de resolución: Tengo 7 días para corregirla, según el plan de ReservaSalud.
+- Detección en SonarQube: Ya aparecía entre los problemas de seguridad del apartado C.1, clasificada como Blocker.
 
 ## Sesión 2 (Partes D a F)
 
