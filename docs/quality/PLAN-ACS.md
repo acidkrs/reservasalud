@@ -53,7 +53,7 @@ Medida en la Parte C sobre el commit `7569a0e`; el detalle está en la [bitácor
 ### Justificación de los umbrales
 
 - **RC-3:** Partimos de no tener ninguna prueba unitaria y me parece un objetivo razonable para esta primera versión, además de coincidir con el umbral que exige SonarQube para el código nuevo.
-- **RC-4:** He elegido 50 usuarios simultáneos pensando en una clínica en la que coincidan varios pacientes reservando cita y personal administrativo utilizando la aplicación. Los 500 ms me parecen un tiempo de respuesta razonable para una operación de este tipo. Son valores de partida que habrá que comprobar en el Lab 5, ya que todavía no tenemos datos reales de carga ni de rendimiento.
+- **RC-4:** He elegido 50 usuarios simultáneos pensando en una clínica en la que coincidan varios pacientes reservando cita y personal administrativo utilizando la aplicación. Los 500 ms me parecen un tiempo de respuesta razonable para una operación de este tipo. Son valores de partida que habrá que comprobar en el Lab 5, ya que todavía no tenemos datos reales de carga ni de rendimiento. La prueba se realizará en un runner de GitHub Actions (`ubuntu-24.04`) con 4 CPU y 16 GB de RAM durante 5 minutos, utilizando Docker Compose y simulando 50 usuarios concurrentes.
 - **RC-5:** Exigiría que ninguna función supere una complejidad de 10 en la versión 1.0.0, ya que vamos a refactorizar reservar y no tiene mucho sentido dejarla como excepción.
 
 ## 2. Marco normativo  ·  Lab 2
