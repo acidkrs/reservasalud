@@ -1,0 +1,7 @@
+# Índice de evidencias · Lab 2 · E232
+
+| ID | Qué demuestra | Archivo | Commit | Enlace (PR, ejecución del pipeline o Release) |
+|---|---|---|---|---|
+| E1 | Versiones del equipo | [E1_20261226T161338Z.txt](E1_20261226T161338Z.txt) | `35b8d0d` |  |
+| E2 | Push directo a main rechazado por el ruleset | [E2_20261226T161402Z.txt](E2_20261226T161402Z.txt) | `68544b0` |  |
+| E2b | Ruleset activo en el repositorio | [E2b_20261226T161751Z.txt](E2b_20261226T161751Z.txt) | `4065bdb` |  |

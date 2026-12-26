@@ -1,0 +1,11 @@
+== EVIDENCIA E1 · alumno=E232 · repo=acidkrs/reservasalud · rama=docs/ia-y-evidencias · commit=35b8d0d · hora=2026-12-26T16:13:38Z
+== QUÉ DEMUESTRA: Versiones del equipo
+== ORDEN: bash -c python3 --version; git --version; docker --version; docker compose version; make --version | head -1
+
+Python 3.12.12
+git version 2.34.1
+Docker version 28.4.0, build d8eb465
+Docker Compose version v2.21.0
+GNU Make 4.3
+
+== CÓDIGO DE SALIDA: 0
