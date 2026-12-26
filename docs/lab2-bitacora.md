@@ -165,6 +165,10 @@ Valores probados en `tests/caracterizacion/test_horario.py`:
 | Apertura (08:00), con paso de 15 min | 07:45 (no válida) | 08:00 (válida) | 08:15 (válida) |
 | Último inicio (19:30), con paso de 15 min | 19:15 (válida) | 19:30 (válida) | 19:45 (no válida) |
 
+### E.4 La regla de las 24 horas
+
+Si ejecuto la prueba un viernes, la API rechazará la reserva para el sábado porque no admite citas en fin de semana. Si la ejecuto un martes a las 20:00 y utilizo esa misma hora para el miércoles, también rechazará la reserva por estar fuera del horario de consulta. En ambos casos, no llegaría a probar la regla de cancelación.
+
 ## Sesión 3 (Partes G y H)
 
 ## Sesión 4 (Partes I y J)
