@@ -187,4 +187,14 @@ He leído la política de uso de IA de la asignatura.
 - **Dónde lo usé (parte, archivo o pregunta):** Parte J, paso J.1.
 - **Propósito (para qué lo necesitaba):** Reunir las mediciones, rellenar las tablas y dar formato a mis conclusiones.
 - **Qué hace (con mis palabras; línea a línea si es corto):** Recopila los resultados de SonarQube Cloud, Ruff y pytest para comparar las métricas de calidad de las versiones 0.9 y 1.0.0 y comprobar el cumplimiento de los requisitos del PLAN-ACS. También me ayudó a identificar qué métricas no se pueden comparar directamente, como las líneas de código y la deuda técnica, debido al cambio en el alcance del análisis de SonarQube. Por último, dio formato a las tablas y a mis conclusiones y actualizó la versión de la aplicación a 1.0.0 en `pyproject.toml`.
-- **Evidencia de ejecución:** Salida de SonarQube Cloud, Ruff y pytest sobre el commit `d7bda1c`.
+- **Evidencia de ejecución:** Salida de SonarQube Cloud, Ruff y pytest sobre el commit `d7bda1c`.## Entrada 18
+
+## Entrada 18
+
+- **Herramienta:** Claude Code.
+- **Prompt (literal, copiado tal cual):** «listo». No hubo petición expresa: me guio por el paso J.2.
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** No aplica. Las órdenes de la Release y del paquete son de la guía.
+- **Dónde lo usé (parte, archivo o pregunta):** Parte J, paso J.2, y los enlaces de `docs/evidencias/lab2/INDICE.md`.
+- **Propósito (para qué lo necesitaba):** Publicar la Release y comprobar que el paquete adjunto es correcto.
+- **Qué hace (con mis palabras; línea a línea si es corto):** Ejecutó las pruebas de verificación para que todo estuviera ok
+- **Evidencia de ejecución:** `docs/evidencias/lab2/E15_20261228T160511Z.txt`.

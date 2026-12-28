@@ -1,0 +1,7 @@
+== EVIDENCIA E15 · alumno=E232 · repo=acidkrs/reservasalud · rama=docs/evidencia-e15 · commit=70a4a05 · hora=2026-12-28T16:05:11Z
+== QUÉ DEMUESTRA: Release v1.0.0 con notas y paquete de evidencias
+== ORDEN: gh release view v1.0.0 --json tagName,url,assets
+
+{"assets":[{"apiUrl":"https://api.github.com/repos/acidkrs/reservasalud/releases/assets/959451800","contentType":"application/x-gtar","createdAt":"2026-12-28T16:04:48Z","digest":"sha256:6b974083d3d7630bcf7e69ef294fdb4f88988439e497de357a3b2261bddcc358","downloadCount":0,"id":"RA_kwDOWinSz845MBKY","label":"","name":"evidencias-lab2-E232.tar.gz","size":9924,"state":"uploaded","updatedAt":"2026-12-28T16:04:48Z","url":"https://github.com/acidkrs/reservasalud/releases/download/v1.0.0/evidencias-lab2-E232.tar.gz"},{"apiUrl":"https://api.github.com/repos/acidkrs/reservasalud/releases/assets/959451796","contentType":"application/octet-stream","createdAt":"2026-12-28T16:04:48Z","digest":"sha256:dc8f294ff6467da7c67884c6cf42d213b10fd866a4a43a561002d799845d24d5","downloadCount":0,"id":"RA_kwDOWinSz845MBKU","label":"","name":"evidencias-lab2-E232.tar.gz.sha256","size":94,"state":"uploaded","updatedAt":"2026-12-28T16:04:48Z","url":"https://github.com/acidkrs/reservasalud/releases/download/v1.0.0/evidencias-lab2-E232.tar.gz.sha256"}],"tagName":"v1.0.0","url":"https://github.com/acidkrs/reservasalud/releases/tag/v1.0.0"}
+
+== CÓDIGO DE SALIDA: 0
