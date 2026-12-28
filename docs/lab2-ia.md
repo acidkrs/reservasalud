@@ -138,6 +138,19 @@ He leído la política de uso de IA de la asignatura.
   - El primer contrato comprueba que las dependencias entre las capas respetan el orden establecido: API, adaptadores, aplicación y dominio.
   - El segundo comprueba que el dominio no depende de frameworks ni de tecnologías de infraestructura como FastAPI, SQLAlchemy o SMTP.
   - El tercero comprueba que los casos de uso no dependen directamente ni indirectamente de las tecnologías prohibidas.
-  
+
   La prueba de fuego permite verificar que import-linter detecta tanto las dependencias directas como las indirectas. Una vez eliminados los imports introducidos intencionadamente, los tres contratos vuelven a cumplirse.
 - **Evidencia de ejecución:** `docs/evidencias/lab2/E11a_20261228T141745Z.txt` y `docs/evidencias/lab2/E11b_20261228T141816Z.txt`.
+
+## Entrada 14
+- **Herramienta:** Claude Code.
+- **Prompt (literal, copiado tal cual):** «listo». No hubo petición expresa: me guio por los pasos I.1 a I.5.
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** Escrito por Claude Code: `language_version` en `.pre-commit-config.yaml`; el paso «Cobertura de las pruebas unitarias (RC-3 del plan)» en `.github/workflows/calidad.yml`; la regla C901 y `max-complexity` en `pyproject.toml`. El resto es de la guía.
+- **Dónde lo usé (parte, archivo o pregunta):** Parte I, pasos I.1 a I.5, ADR-0003 y bitácora (I.4).
+- **Propósito (para qué lo necesitaba):** Poner en marcha los gates, cumplir en G1 lo que prometen RC-3 y RC-5, y dar formato a mis respuestas.
+- **Qué hace (con mis palabras; línea a línea si es corto):**
+  - `language_version`: establece la versión de Go que deben utilizar los hooks de pre-commit y solo afecta a gitleaks.
+  - El paso de cobertura en `calidad.yml` comprueba que las pruebas unitarias alcanzan al menos el 80 % de cobertura en dominio y aplicación, tal como establece el RC-3.
+  - La regla C901 de Ruff y `max-complexity` permiten detectar funciones cuya complejidad ciclomática supera el límite de 10 establecido en el RC-5.
+  - También me ayudó a analizar el resultado de Trivy, comprobar que la dependencia `python-multipart` no se utilizaba y documentar en la ADR-0003 mi decisión de eliminarla. Revisamos además cómo Trivy y Dependabot se complementan en la detección de vulnerabilidades.
+- **Evidencia de ejecución:** `docs/evidencias/lab2/E13a_20261228T144824Z.txt` y `docs/evidencias/lab2/E13b_20261228T145548Z.txt`.

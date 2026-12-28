@@ -205,3 +205,9 @@ Valores medidos (E10a): `tc` = 48,8 ms por prueba de caracterización y `tu` = 1
 **¿Qué me dice eso sobre las dependencias indirectas (transitivas)?** Que no basta con comprobar los imports directos de cada capa. Una dependencia introducida en el dominio puede afectar a otras capas que dependen de él. Import-linter permite detectar también estas dependencias indirectas y evitar que se incumplan los contratos de arquitectura.
 
 ## Sesión 4 (Partes I y J)
+
+### I.4 Trivy y Dependabot
+
+La ventaja de Trivy es que permite detectar vulnerabilidades y bloquear un PR antes de incorporar cambios a la rama principal. Dependabot, en cambio, monitoriza las dependencias del repositorio aunque no se realicen cambios en el código.
+
+Si mañana se publica una nueva CVE de una dependencia que hoy no presenta vulnerabilidades, Dependabot me avisaría cuando la vulnerabilidad se incorporase a su base de datos de avisos, mientras que Trivy la detectaría en la siguiente ejecución del pipeline, siempre que su base de datos estuviera actualizada. Por eso considero que ambas herramientas son complementarias.
