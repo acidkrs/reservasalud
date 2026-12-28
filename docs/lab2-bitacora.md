@@ -177,4 +177,14 @@ Si ejecuto la prueba un viernes, la API rechazará la reserva para el sábado po
 
 ## Sesión 3 (Partes G y H)
 
+### G.2 Puertos
+
+Las tres dependencias externas que identifiqué en el B.4 se corresponden con los siguientes puertos:
+
+- PostgreSQL → `RepositorioCitas`.
+- SMTP → `Notificador`.
+- Reloj del sistema → `Reloj`.
+
+Al utilizar el puerto `Reloj` en lugar de llamar directamente a `datetime.now()`, puedo fijar la fecha y hora durante las pruebas. Esto me permite comprobar la regla de cancelación de las 24 horas sin depender del momento en el que se ejecute la prueba y obtener siempre el mismo resultado.
+
 ## Sesión 4 (Partes I y J)
