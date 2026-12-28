@@ -178,3 +178,13 @@ He leído la política de uso de IA de la asignatura.
   - El token falso permite comprobar que Gitleaks impide incorporar secretos al repositorio.
   - Las pruebas permiten comprobar que los controles de calidad no solo funcionan cuando el código es correcto, sino que también bloquean los cambios cuando se incumplen las reglas establecidas. Ninguno de los fallos introducidos intencionadamente se incorporó a `main`.
 - **Evidencia de ejecución:** E12a, E12b, E14a, E14b y E14c, en `docs/evidencias/lab2/`.
+
+## Entrada 17
+
+- **Herramienta:** Claude Code.
+- **Prompt (literal, copiado tal cual):** Le pegué la salida de SonarQube con las ocho métricas de la versión 1.0.0 y, después, mis conclusiones.
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** No aplica. Son datos en las tablas de las secciones 7 y 12 de `docs/quality/PLAN-ACS.md` y la versión en `pyproject.toml`.
+- **Dónde lo usé (parte, archivo o pregunta):** Parte J, paso J.1.
+- **Propósito (para qué lo necesitaba):** Reunir las mediciones, rellenar las tablas y dar formato a mis conclusiones.
+- **Qué hace (con mis palabras; línea a línea si es corto):** Recopila los resultados de SonarQube Cloud, Ruff y pytest para comparar las métricas de calidad de las versiones 0.9 y 1.0.0 y comprobar el cumplimiento de los requisitos del PLAN-ACS. También me ayudó a identificar qué métricas no se pueden comparar directamente, como las líneas de código y la deuda técnica, debido al cambio en el alcance del análisis de SonarQube. Por último, dio formato a las tablas y a mis conclusiones y actualizó la versión de la aplicación a 1.0.0 en `pyproject.toml`.
+- **Evidencia de ejecución:** Salida de SonarQube Cloud, Ruff y pytest sobre el commit `d7bda1c`.
