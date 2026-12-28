@@ -198,4 +198,10 @@ Valores medidos (E10a): `tc` = 48,8 ms por prueba de caracterización y `tu` = 1
 5. ¿Cumple mi suite unitaria el RC-3 del plan? Sí, en cuanto al tiempo de ejecución y la independencia de la infraestructura, porque las 24 pruebas pasan en 0,37 segundos con Docker parado (E10b). La cobertura de `dominio` y `aplicacion` es del 100 %, por encima del 80 % exigido.
 6. ¿Es determinista ahora la prueba de las 24 horas? Sí, porque podemos fijar la fecha y hora mediante el puerto `Reloj`, consiguiendo que la prueba obtenga siempre el mismo resultado independientemente del momento en el que se ejecute.
 
+### H.2 Prueba de fuego de los contratos
+
+**¿Por qué falla también el contrato de los casos de uso?** Porque `aplicacion.citas` importa `dominio.modelos`, que a su vez importa `smtplib` y `sqlalchemy`. Aunque no haya modificado la capa de aplicación, esta pasa a depender indirectamente de tecnologías que tiene prohibidas.
+
+**¿Qué me dice eso sobre las dependencias indirectas (transitivas)?** Que no basta con comprobar los imports directos de cada capa. Una dependencia introducida en el dominio puede afectar a otras capas que dependen de él. Import-linter permite detectar también estas dependencias indirectas y evitar que se incumplan los contratos de arquitectura.
+
 ## Sesión 4 (Partes I y J)
