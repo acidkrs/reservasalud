@@ -149,7 +149,7 @@ He leído la política de uso de IA de la asignatura.
 - **Dónde lo usé (parte, archivo o pregunta):** Parte I, pasos I.1 a I.5, ADR-0003 y bitácora (I.4).
 - **Propósito (para qué lo necesitaba):** Poner en marcha los gates, cumplir en G1 lo que prometen RC-3 y RC-5, y dar formato a mis respuestas.
 - **Qué hace (con mis palabras; línea a línea si es corto):**
-  - `language_version`: establece la versión de Python que deben utilizar los hooks de pre-commit.
+  - `language_version`: establece la versión de Go que deben utilizar los hooks de pre-commit y solo afecta a gitleaks.
   - El paso de cobertura en `calidad.yml` comprueba que las pruebas unitarias alcanzan al menos el 80 % de cobertura en dominio y aplicación, tal como establece el RC-3.
   - La regla C901 de Ruff y `max-complexity` permiten detectar funciones cuya complejidad ciclomática supera el límite de 10 establecido en el RC-5.
   - También me ayudó a analizar el resultado de Trivy, comprobar que la dependencia `python-multipart` no se utilizaba y documentar en la ADR-0003 mi decisión de eliminarla. Revisamos además cómo Trivy y Dependabot se complementan en la detección de vulnerabilidades.
