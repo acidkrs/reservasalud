@@ -19,3 +19,8 @@
 | E11b | Tres contratos de arquitectura cumplidos | [E11b_20261228T141816Z.txt](E11b_20261228T141816Z.txt) | `b276580` | [PR #21](https://github.com/acidkrs/reservasalud/pull/21) |
 | E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261228T144824Z.txt](E13a_20261228T144824Z.txt) | `d9a0d00` | [Ejecución del pipeline](https://github.com/acidkrs/reservasalud/actions/runs/52318447259) |
 | E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261228T145548Z.txt](E13b_20261228T145548Z.txt) | `d8706d8` | [Ejecución del pipeline](https://github.com/acidkrs/reservasalud/actions/runs/52319845400) |
+| E12a | G0: Gitleaks bloquea un secreto | [E12a_20261228T152937Z.txt](E12a_20261228T152937Z.txt) | `b2f6eaa` | [PR #29](https://github.com/acidkrs/reservasalud/pull/29) |
+| E12b | G0: import-linter bloquea un import prohibido | [E12b_20261228T153002Z.txt](E12b_20261228T153002Z.txt) | `b2f6eaa` | [PR #29](https://github.com/acidkrs/reservasalud/pull/29) |
+| E14a | G1: Semgrep bloquea SQL construido con cadenas | [E14a_20261228T153401Z.txt](E14a_20261228T153401Z.txt) | `846f55c` | [PR #26](https://github.com/acidkrs/reservasalud/pull/26) y [ejecución](https://github.com/acidkrs/reservasalud/actions/runs/52326895737) |
+| E14b | G3: la fusión sin aprobación se rechaza | [E14b_20261228T153743Z.txt](E14b_20261228T153743Z.txt) | `7ccb364` | [PR #27](https://github.com/acidkrs/reservasalud/pull/27) |
+| E14c | G3: estado del PR sin aprobación | [E14c_20261228T153752Z.txt](E14c_20261228T153752Z.txt) | `7ccb364` | [PR #27](https://github.com/acidkrs/reservasalud/pull/27) |

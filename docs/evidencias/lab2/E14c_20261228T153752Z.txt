@@ -1,0 +1,7 @@
+== EVIDENCIA E14c · alumno=E232 · repo=acidkrs/reservasalud · rama=prueba/g3-sin-aprobacion · commit=7ccb364 · hora=2026-12-28T15:37:52Z
+== QUÉ DEMUESTRA: G3: estado del PR sin aprobación
+== ORDEN: gh pr view --json mergeStateStatus,reviewDecision
+
+{"mergeStateStatus":"BLOCKED","reviewDecision":"REVIEW_REQUIRED"}
+
+== CÓDIGO DE SALIDA: 0
