@@ -1,0 +1,18 @@
+== EVIDENCIA E10a · alumno=E232 · repo=acidkrs/reservasalud · rama=test/unitarias · commit=5be68bb · hora=2026-12-28T13:59:30Z
+== QUÉ DEMUESTRA: Medición: cinco ejecuciones de cada suite
+== ORDEN: bash scripts/medir_suites.sh
+
+34 passed, 24 deselected in 1.95s
+34 passed, 24 deselected in 2.09s
+34 passed, 24 deselected in 1.96s
+34 passed, 24 deselected in 1.96s
+34 passed, 24 deselected in 1.96s
+24 passed, 34 deselected in 0.37s
+24 passed, 34 deselected in 0.38s
+24 passed, 34 deselected in 0.36s
+24 passed, 34 deselected in 0.36s
+24 passed, 34 deselected in 0.36s
+car 34 pruebas · media 1.658 s · 48.8 ms/prueba
+uni 24 pruebas · media 0.047 s · 1.9 ms/prueba
+
+== CÓDIGO DE SALIDA: 0

@@ -1,0 +1,41 @@
+== EVIDENCIA E10b · alumno=E232 · repo=acidkrs/reservasalud · rama=test/unitarias · commit=5be68bb · hora=2026-12-28T14:00:20Z
+== QUÉ DEMUESTRA: Pruebas unitarias en verde con Docker parado
+== ORDEN: bash -c docker ps --format "{{.Names}}"; pytest -m "not caracterizacion" -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /home/alopez/ucam/calidad/reservasalud/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/alopez/ucam/calidad/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, anyio-4.16.0, platformdirs-4.16.0
+collecting ... collected 58 items / 34 deselected / 24 selected
+
+tests/unit/test_api.py::test_reserva_valida_devuelve_201 PASSED          [  4%]
+tests/unit/test_api.py::test_datos_no_validos_devuelve_422 PASSED        [  8%]
+tests/unit/test_api.py::test_cita_inexistente_devuelve_404 PASSED        [ 12%]
+tests/unit/test_api.py::test_sin_disponibilidad_devuelve_409 PASSED      [ 16%]
+tests/unit/test_api.py::test_cancelar_y_ver_el_historial PASSED          [ 20%]
+tests/unit/test_casos_de_uso.py::test_reserva_asigna_primer_profesional_libre_y_notifica PASSED [ 25%]
+tests/unit/test_casos_de_uso.py::test_segunda_reserva_a_la_misma_hora_va_al_siguiente PASSED [ 29%]
+tests/unit/test_casos_de_uso.py::test_sin_profesionales_libres_no_reserva_ni_avisa PASSED [ 33%]
+tests/unit/test_casos_de_uso.py::test_solicitud_no_valida_no_reserva_ni_avisa[especialidad desconocida] PASSED [ 37%]
+tests/unit/test_casos_de_uso.py::test_solicitud_no_valida_no_reserva_ni_avisa[paciente vacio] PASSED [ 41%]
+tests/unit/test_casos_de_uso.py::test_solicitud_no_valida_no_reserva_ni_avisa[telefono corto] PASSED [ 45%]
+tests/unit/test_casos_de_uso.py::test_solicitud_no_valida_no_reserva_ni_avisa[fecha ilegible] PASSED [ 50%]
+tests/unit/test_casos_de_uso.py::test_solicitud_no_valida_no_reserva_ni_avisa[fecha pasada] PASSED [ 54%]
+tests/unit/test_casos_de_uso.py::test_solicitud_no_valida_no_reserva_ni_avisa[sabado] PASSED [ 58%]
+tests/unit/test_casos_de_uso.py::test_solicitud_no_valida_no_reserva_ni_avisa[minuto 07] PASSED [ 62%]
+tests/unit/test_casos_de_uso.py::test_solicitud_no_valida_no_reserva_ni_avisa[07:45] PASSED [ 66%]
+tests/unit/test_casos_de_uso.py::test_solicitud_no_valida_no_reserva_ni_avisa[19:45] PASSED [ 70%]
+tests/unit/test_casos_de_uso.py::test_cancelar_con_24_horas_o_mas_se_permite_y_avisa[24 h y 1 min] PASSED [ 75%]
+tests/unit/test_casos_de_uso.py::test_cancelar_con_24_horas_o_mas_se_permite_y_avisa[24 h exactas] PASSED [ 79%]
+tests/unit/test_casos_de_uso.py::test_cancelar_tarde_se_rechaza_y_no_avisa[23 h y 59 min] PASSED [ 83%]
+tests/unit/test_casos_de_uso.py::test_cancelar_tarde_se_rechaza_y_no_avisa[cita pasada] PASSED [ 87%]
+tests/unit/test_casos_de_uso.py::test_cancelar_dos_veces_se_rechaza PASSED [ 91%]
+tests/unit/test_casos_de_uso.py::test_cancelar_cita_inexistente PASSED   [ 95%]
+tests/unit/test_casos_de_uso.py::test_historial_ignora_los_espacios_y_ordena_por_fecha PASSED [100%]
+
+====================== 24 passed, 34 deselected in 0.37s =======================
+
+== CÓDIGO DE SALIDA: 0
