@@ -126,3 +126,18 @@ He leído la política de uso de IA de la asignatura.
 - **Propósito (para qué lo necesitaba):** Probar las reglas de negocio sin Docker, incluida la de las 24 horas, y comprobar que se cumple el RC-3.
 - **Qué hace (con mis palabras; línea a línea si es corto):** Las pruebas unitarias comprueban las reglas de reserva, cancelación y consulta del historial utilizando dobles de prueba en lugar de PostgreSQL, SMTP y el reloj del sistema. También comprueban los valores límite de la regla de las 24 horas y que la API devuelve los códigos HTTP correspondientes a cada error. La medición de los tiempos de ejecución y de la cobertura permite comprobar que se cumple el RC-3, con 24 pruebas superadas en 0,37 segundos sin Docker y una cobertura del 100 % en dominio y aplicación.
 - **Evidencia de ejecución:** `docs/evidencias/lab2/E10a_20261228T135930Z.txt` y `docs/evidencias/lab2/E10b_20261228T140020Z.txt`.
+
+## Entrada 13
+
+- **Herramienta:** Claude Code.
+- **Prompt (literal, copiado tal cual):** «Listo». No hubo petición expresa: me guio por los pasos H.1 a H.3.
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** No aplica. Los contratos de `pyproject.toml` son los de la guía.
+- **Dónde lo usé (parte, archivo o pregunta):** Parte H: `pyproject.toml`, bitácora (H.2) y ADR-0002.
+- **Propósito (para qué lo necesitaba):** Añadir la configuración de la guía, comprobar las evidencias, hacerme preguntas para la ADR y dar formato a mis respuestas.
+- **Qué hace (con mis palabras; línea a línea si es corto):** La configuración de import-linter permite comprobar automáticamente tres contratos de arquitectura:
+  - El primer contrato comprueba que las dependencias entre las capas respetan el orden establecido: API, adaptadores, aplicación y dominio.
+  - El segundo comprueba que el dominio no depende de frameworks ni de tecnologías de infraestructura como FastAPI, SQLAlchemy o SMTP.
+  - El tercero comprueba que los casos de uso no dependen directamente ni indirectamente de las tecnologías prohibidas.
+  
+  La prueba de fuego permite verificar que import-linter detecta tanto las dependencias directas como las indirectas. Una vez eliminados los imports introducidos intencionadamente, los tres contratos vuelven a cumplirse.
+- **Evidencia de ejecución:** `docs/evidencias/lab2/E11a_20261228T141745Z.txt` y `docs/evidencias/lab2/E11b_20261228T141816Z.txt`.
