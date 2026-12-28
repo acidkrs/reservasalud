@@ -25,7 +25,11 @@ target-version = "py312"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP"]
+select = ["E", "F", "W", "I", "B", "UP", "C901"]
+
+# RC-5 del plan: ninguna función supera una complejidad ciclomática de 10.
+[tool.ruff.lint.mccabe]
+max-complexity = 10
 
 # --- Arquitectura como prueba (Parte H) ------------------------------------------------
 [tool.importlinter]
