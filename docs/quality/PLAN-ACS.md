@@ -12,6 +12,7 @@ Cada cambio de este plan se hace por Pull Request, como el código.
 |---|---|---|---|
 | 0.0 | — | — | Plantilla vacía |
 | 0.1 | 2026-12-26 | E232 | Primera versión: secciones 1, 2, 3, 5, 6 (inicio), 7, 8, 12 (línea base), 13 y 14 |
+| 0.1 | 2026-12-28 | E232 | Cierre del Lab 2: G0 a G3 implantados (§7) y columna v1.0.0 (§12) |
 
 ## 1. Propósito, alcance y contexto  ·  Lab 2
 <!-- Producto, usuarios, características críticas ISO/IEC 25010 y requisitos de calidad medibles. -->
@@ -107,10 +108,10 @@ Un PR está terminado cuando cumple estas condiciones:
 
 | Gate | Criterio | Umbral | Acción | Responsable | Evidencia | Estado |
 |---|---|---|---|---|---|---|
-| G0 | Estilo, secretos y arquitectura antes de cada commit (Ruff, Gitleaks, import-linter) | 0 errores, 0 secretos, 0 contratos rotos | Hard a nivel local, aunque técnicamente se pueda saltar | El autor debe corregir los errores antes de realizar el commit | E12a, E12b | En implantación (Lab 2) |
-| G1 | Pruebas, SAST y SCA en cada PR (pytest, Semgrep, Trivy) | Todo en verde y 0 CVE altas o críticas con parche disponible | Hard | El autor debe corregir los problemas detectados antes de integrar el PR | E13a, E13b, E14a | En implantación (Lab 2) |
-| G2 | Calidad del código nuevo (SonarQube Cloud, «Sonar way») | 0 issues nuevos, cobertura ≥ 80 %, duplicación ≤ 3 % | Hard | El autor debe corregir los problemas de calidad hasta cumplir los umbrales establecidos | Check de SonarQube Cloud en el PR, E13b | En implantación (Lab 2) |
-| G3 | Revisión humana (CODEOWNERS y ruleset) | 1 aprobación de otra persona | Hard | El revisor es responsable de aprobar el PR y el autor de corregir los problemas que este detecte | E14b, E14c | En implantación (Lab 2) |
+| G0 | Estilo, secretos y arquitectura antes de cada commit (Ruff, Gitleaks, import-linter) | 0 errores, 0 secretos, 0 contratos rotos | Hard a nivel local, aunque técnicamente se pueda saltar | El autor debe corregir los errores antes de realizar el commit | `.pre-commit-config.yaml`; E12a, E12b | Implantado (Lab 2) |
+| G1 | Pruebas, SAST y SCA en cada PR (pytest, Semgrep, Trivy) | Todo en verde y 0 CVE altas o críticas con parche disponible | Hard | El autor debe corregir los problemas detectados antes de integrar el PR | Checks «G1 · Build, estilo, arquitectura y pruebas», «G1 · SAST (Semgrep)» y «G1 · SCA (Trivy)»; E13a, E13b, E14a | Implantado (Lab 2) |
+| G2 | Calidad del código nuevo (SonarQube Cloud, «Sonar way») | 0 issues nuevos, cobertura ≥ 80 %, duplicación ≤ 3 % | Hard | El autor debe corregir los problemas de calidad hasta cumplir los umbrales establecidos | Check «G2 · SonarQube Cloud (Sonar way)»; E13b | Implantado (Lab 2) |
+| G3 | Revisión humana (CODEOWNERS y ruleset) | 1 aprobación de otra persona | Hard | El revisor es responsable de aprobar el PR y el autor de corregir los problemas que este detecte | `.github/CODEOWNERS` y ruleset «main protegida»; E14b, E14c | Implantado (Lab 2) |
 | G4 | Se define en el Lab 4 | — | — | — | — | Planificado (Lab 4) |
 | G5 | Se define en el Lab 3 | — | — | — | — | Planificado (Lab 3) |
 | G6 | Se define en el Lab 5 | — | — | — | — | Planificado (Lab 5) |
@@ -154,17 +155,26 @@ Pondría los cuatro primeros como bloqueantes, ya que no tendría mucho sentido 
 
 | Métrica | v0.9 (línea base) | v1.0.0 | Fuente |
 |---|---|---|---|
-| Líneas de código | 622 |  | E4 |
-| Mantenibilidad | A |  | E4 |
-| Deuda técnica | 36 min |  | E4 |
-| Ratio de deuda técnica | 0,2 % |  | E4 |
-| Avisos de seguridad | 9 (calificación E) |  | E4 |
-| Duplicación | 0,0 % |  | E4 |
-| V(G) máxima | 13 (`reservar`) |  | E5 |
-| Puntuación de hotspot de `servicio_citas.py` | 240 |  | E5 |
-| Cambios de `servicio_citas.py` hechos por una sola persona | 80 % |  | E5 |
-| Pruebas unitarias | 0 |  | Repositorio |
-| Pruebas de caracterización | 1 (ejemplo) |  | Repositorio |
+| Líneas de código | 622 (216 de la aplicación) | 381 (solo `src/`) | E4; SonarQube Cloud |
+| Mantenibilidad | A | A | E4; SonarQube Cloud |
+| Deuda técnica | 36 min | 0 min | E4; SonarQube Cloud |
+| Ratio de deuda técnica | 0,2 % | 0,0 % | E4; SonarQube Cloud |
+| Avisos de seguridad | 9 (calificación E) | 0 (calificación A) | E4; SonarQube Cloud |
+| Duplicación | 0,0 % | 0,0 % | E4; SonarQube Cloud |
+| V(G) máxima | 13 (`reservar`) | 8 (`validar_solicitud`) | E5; Ruff |
+| Puntuación de hotspot de `servicio_citas.py` | 240 | No aplica: archivo eliminado (#17) | E5 |
+| Cambios de `servicio_citas.py` hechos por una sola persona | 80 % | No aplica: archivo eliminado (#17) | E5 |
+| Pruebas unitarias | 0 | 24 | Repositorio |
+| Pruebas de caracterización | 1 (ejemplo) | 34 | Repositorio |
+| Cobertura | No medida | 99,3 % | SonarQube Cloud |
+
+Columna v1.0.0 medida el 2026-12-28 sobre el commit `d7bda1c`.
+
+**¿Qué ha mejorado de verdad entre la 0.9 y la 1.0.0?** Ha mejorado la mantenibilidad, la seguridad y la facilidad para realizar pruebas. La complejidad ciclomática máxima ha pasado de 13 a 8, se ha corregido la vulnerabilidad de inyección SQL y hemos pasado de no tener pruebas unitarias a tener 24 que se ejecutan sin Docker en 0,37 segundos, con una cobertura del 100 % en dominio y aplicación.
+
+**¿Qué cifras no se pueden comparar directamente?** No se pueden comparar directamente las líneas de código (622 frente a 381) ni la deuda técnica (36 minutos frente a 0 minutos), porque en la versión 0.9 SonarQube analizaba todo el repositorio, incluyendo las pruebas y los scripts, mientras que en la versión 1.0.0 solo analiza el código de la aplicación (`src/`). Para saber si realmente han mejorado estas métricas, tendríamos que analizar ambas versiones utilizando el mismo alcance.
+
+**La aplicación tiene ahora más líneas que antes. ¿Es peor por eso?** No. La refactorización ha introducido interfaces, adaptadores y una separación de responsabilidades que requieren más líneas de código. Aunque la aplicación sea más grande, ahora es más fácil de entender, mantener, modificar y probar. Tener menos líneas no implica necesariamente tener un código de mayor calidad.
 
 ## 13. Riesgos  ·  Lab 2
 <!-- Riesgos de calidad identificados, probabilidad, impacto y mitigación. -->
