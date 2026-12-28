@@ -116,12 +116,13 @@ He leído la política de uso de IA de la asignatura.
   - `notificador_smtp.py`: se encarga del envío de notificaciones. Utiliza `with` para gestionar la conexión SMTP y cerrarla incluso si se produce un error durante el envío.
   - `reloj_sistema.py`: proporciona la fecha y hora actual mediante una implementación del puerto `Reloj`, evitando que los casos de uso dependan directamente del reloj del sistema.
 - **Evidencia de ejecución:** `docs/evidencias/lab2/E9_20261228T134618Z.txt`.
+
 ## Entrada 12
 
 - **Herramienta:** Claude Code.
-- **Prompt (literal, copiado tal cual):** «listo». No hubo petición expresa: escribió las pruebas al guiarme por el Paso G.7.
-- **Código recibido (el fragmento, o la ruta del archivo donde está):** tests/unit/test_api.py y tests/unit/test_casos_de_uso.py, salvo las dos primeras pruebas de este último, que son de la guía, igual que tests/unit/dobles.py.
-- **Dónde lo usé (parte, archivo o pregunta):** Parte G, Paso G.7. También para revisar mi cálculo del Paso G.8 y medir la cobertura.
+- **Prompt (literal, copiado tal cual):** «listo». No hubo petición expresa: escribió las pruebas al guiarme por el paso G.7.
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** `tests/unit/test_api.py` y `tests/unit/test_casos_de_uso.py`, salvo las dos primeras pruebas de este último, que son de la guía, igual que `tests/unit/dobles.py`.
+- **Dónde lo usé (parte, archivo o pregunta):** Parte G, paso G.7. También para revisar mi cálculo del paso G.8 y medir la cobertura.
 - **Propósito (para qué lo necesitaba):** Probar las reglas de negocio sin Docker, incluida la de las 24 horas, y comprobar que se cumple el RC-3.
-- **Qué hace (con mis palabras; línea a línea si es corto):** ✎
-- **Evidencia de ejecución:** docs/evidencias/lab2/E10a_20261228T135930Z.txt y docs/evidencias/lab2/E10b_20261228T140020Z.txt
+- **Qué hace (con mis palabras; línea a línea si es corto):** Las pruebas unitarias comprueban las reglas de reserva, cancelación y consulta del historial utilizando dobles de prueba en lugar de PostgreSQL, SMTP y el reloj del sistema. También comprueban los valores límite de la regla de las 24 horas y que la API devuelve los códigos HTTP correspondientes a cada error. La medición de los tiempos de ejecución y de la cobertura permite comprobar que se cumple el RC-3, con 24 pruebas superadas en 0,37 segundos sin Docker y una cobertura del 100 % en dominio y aplicación.
+- **Evidencia de ejecución:** `docs/evidencias/lab2/E10a_20261228T135930Z.txt` y `docs/evidencias/lab2/E10b_20261228T140020Z.txt`.
