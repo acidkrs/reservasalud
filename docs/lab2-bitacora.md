@@ -187,4 +187,15 @@ Las tres dependencias externas que identifiqué en el B.4 se corresponden con lo
 
 Al utilizar el puerto `Reloj` en lugar de llamar directamente a `datetime.now()`, puedo fijar la fecha y hora durante las pruebas. Esto me permite comprobar la regla de cancelación de las 24 horas sin depender del momento en el que se ejecute la prueba y obtener siempre el mismo resultado.
 
+### G.8 Tiempo y determinismo de las suites
+
+Valores medidos (E10a): `tc` = 48,8 ms por prueba de caracterización y `tu` = 1,9 ms por prueba unitaria.
+
+1. Todas de caracterización: 400 × 48,8 ms = 19.520 ms = 19,52 s.
+2. Con el 90 % unitarias: 0,9 × 400 × 1,9 ms + 0,1 × 400 × 48,8 ms = 684 + 1.952 = 2.636 ms = 2,636 s.
+3. Cociente (resultado 1 / resultado 2): 19.520 / 2.636 = 7,41.
+4. Comprobación: 48,8 / 1,9 = 25,68. El resultado es correcto, ya que 7,41 está entre 1 y 25,68.
+5. ¿Cumple mi suite unitaria el RC-3 del plan? Sí, en cuanto al tiempo de ejecución y la independencia de la infraestructura, porque las 24 pruebas pasan en 0,37 segundos con Docker parado (E10b). La cobertura de `dominio` y `aplicacion` es del 100 %, por encima del 80 % exigido.
+6. ¿Es determinista ahora la prueba de las 24 horas? Sí, porque podemos fijar la fecha y hora mediante el puerto `Reloj`, consiguiendo que la prueba obtenga siempre el mismo resultado independientemente del momento en el que se ejecute.
+
 ## Sesión 4 (Partes I y J)

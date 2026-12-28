@@ -12,4 +12,6 @@
 | E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261226T192429Z.txt](E7b_20261226T192429Z.txt) | `b1ac5db` | [PR #13](https://github.com/acidkrs/reservasalud/pull/13) |
 | E6 | Suite de caracterización completa en verde | [E6_20261226T192438Z.txt](E6_20261226T192438Z.txt) | `b1ac5db` | [PR #13](https://github.com/acidkrs/reservasalud/pull/13) |
 | E8 | Revisión de `servicio_citas.py` hecha por una IA, sin retocar | [E8_revision-ia.md](E8_revision-ia.md) | `fb0e2dc` | En un chat |
-| E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261228T134618Z.txt](E9_20261228T134618Z.txt) | `8b19035` |  |
+| E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261228T134618Z.txt](E9_20261228T134618Z.txt) | `8b19035` | [PR #17](https://github.com/acidkrs/reservasalud/pull/17) |
+| E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261228T135930Z.txt](E10a_20261228T135930Z.txt) | `5be68bb` |  |
+| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261228T140020Z.txt](E10b_20261228T140020Z.txt) | `5be68bb` |  |
