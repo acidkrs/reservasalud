@@ -91,3 +91,37 @@ He leído la política de uso de IA de la asignatura.
 - **Propósito (para qué lo necesitaba):** Corregir la vulnerabilidad de inyección SQL del historial de pacientes.
 - **Qué hace (con mis palabras; línea a línea si es corto):** La primera línea sustituye la concatenación directa del teléfono por el parámetro `:t`. La segunda asigna el valor de `tel` a dicho parámetro, evitando que el contenido introducido por el usuario se interprete como código SQL.
 - **Evidencia de ejecución:** E7a (en rojo, antes de la corrección) y E7b (en verde, después de la corrección).
+
+## Entrada 10
+
+- **Herramienta:** Claude Code.
+- **Prompt (literal, copiado tal cual):** «listo», después de cada commit, para que comprobara el paso antes de seguir con el siguiente.
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** No aplica. Es una comprobación; el código de esta parte está en la entrada 11.
+- **Dónde lo usé (parte, archivo o pregunta):** Parte G, pasos G.2 a G.6.
+- **Propósito (para qué lo necesitaba):** Verificar que cada paso de la refactorización seguía la guía y no cambiaba el comportamiento.
+- **Qué hace (con mis palabras; línea a línea si es corto):** Comprueba los cambios realizados y ejecuta las pruebas de caracterización después de cada paso. Que las 34 pruebas sigan pasando indica que se mantiene el comportamiento cubierto por ellas. Si alguna fallara, revisaría los últimos cambios y corregiría el problema antes de continuar con la refactorización.
+- **Evidencia de ejecución:** `docs/evidencias/lab2/E9_20261228T134618Z.txt`.
+
+## Entrada 11
+
+- **Herramienta:** Claude Code.
+- **Prompt (literal, copiado tal cual):** «Listo». No hubo petición expresa: escribió el código al guiarme por los pasos G.3 y G.4.
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** `CancelarCita` y `ConsultarHistorial` en `src/citas_api/aplicacion/citas.py`; `crear_esquema`, `citas_activas_de`, `obtener`, `actualizar` y `_a_cita` en `src/citas_api/adaptadores/repositorio_sql.py`; `notificador_smtp.py` y `reloj_sistema.py` en la misma carpeta. El resto es de la guía.
+- **Dónde lo usé (parte, archivo o pregunta):** Parte G, pasos G.3 y G.4.
+- **Propósito (para qué lo necesitaba):** Completar las piezas que la guía deja por escribir en la refactorización.
+- **Qué hace (con mis palabras; línea a línea si es corto):**
+  - `CancelarCita`: busca la cita, comprueba que existe y que cumple las condiciones de cancelación, actualiza su estado y envía la notificación al paciente.
+  - `ConsultarHistorial`: elimina los espacios del número de teléfono y consulta las citas del paciente a través del repositorio.
+  - `repositorio_sql.py`: implementa las operaciones de lectura y escritura en PostgreSQL utilizando consultas parametrizadas.
+  - `notificador_smtp.py`: se encarga del envío de notificaciones. Utiliza `with` para gestionar la conexión SMTP y cerrarla incluso si se produce un error durante el envío.
+  - `reloj_sistema.py`: proporciona la fecha y hora actual mediante una implementación del puerto `Reloj`, evitando que los casos de uso dependan directamente del reloj del sistema.
+- **Evidencia de ejecución:** `docs/evidencias/lab2/E9_20261228T134618Z.txt`.
+## Entrada 12
+
+- **Herramienta:** Claude Code.
+- **Prompt (literal, copiado tal cual):** «listo». No hubo petición expresa: escribió las pruebas al guiarme por el Paso G.7.
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** tests/unit/test_api.py y tests/unit/test_casos_de_uso.py, salvo las dos primeras pruebas de este último, que son de la guía, igual que tests/unit/dobles.py.
+- **Dónde lo usé (parte, archivo o pregunta):** Parte G, Paso G.7. También para revisar mi cálculo del Paso G.8 y medir la cobertura.
+- **Propósito (para qué lo necesitaba):** Probar las reglas de negocio sin Docker, incluida la de las 24 horas, y comprobar que se cumple el RC-3.
+- **Qué hace (con mis palabras; línea a línea si es corto):** ✎
+- **Evidencia de ejecución:** docs/evidencias/lab2/E10a_20261228T135930Z.txt y docs/evidencias/lab2/E10b_20261228T140020Z.txt
