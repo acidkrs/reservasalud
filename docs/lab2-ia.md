@@ -154,3 +154,13 @@ He leído la política de uso de IA de la asignatura.
   - La regla C901 de Ruff y `max-complexity` permiten detectar funciones cuya complejidad ciclomática supera el límite de 10 establecido en el RC-5.
   - También me ayudó a analizar el resultado de Trivy, comprobar que la dependencia `python-multipart` no se utilizaba y documentar en la ADR-0003 mi decisión de eliminarla. Revisamos además cómo Trivy y Dependabot se complementan en la detección de vulnerabilidades.
 - **Evidencia de ejecución:** `docs/evidencias/lab2/E13a_20261228T144824Z.txt` y `docs/evidencias/lab2/E13b_20261228T145548Z.txt`.
+
+## Entrada 15
+
+- **Herramienta:** Claude Code.
+- **Prompt (literal, copiado tal cual):** Le pegué la salida de SonarQube con el aviso `secrets:S6698` en `src/citas_api/api/app.py`, línea 66.
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** `create_engine(os.environ["DATABASE_URL"])` en `src/citas_api/api/app.py`.
+- **Dónde lo usé (parte, archivo o pregunta):** Parte I, después del paso I.5: G2 fallaba en `main`.
+- **Propósito (para qué lo necesitaba):** Corregir la vulnerabilidad que detectó SonarQube.
+- **Qué hace (con mis palabras; línea a línea si es corto):** Obtiene la cadena de conexión a PostgreSQL directamente de la variable de entorno `DATABASE_URL`, eliminando las credenciales que estaban escritas en el código como valor por defecto. Si la variable de entorno no está definida, la aplicación devuelve un error en lugar de utilizar unas credenciales preestablecidas. De esta forma, las credenciales se gestionan fuera del código y se corrige el problema detectado por SonarQube.
+- **Evidencia de ejecución:** Checks del PR #25.
