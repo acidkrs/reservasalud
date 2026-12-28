@@ -138,6 +138,6 @@ He leído la política de uso de IA de la asignatura.
   - El primer contrato comprueba que las dependencias entre las capas respetan el orden establecido: API, adaptadores, aplicación y dominio.
   - El segundo comprueba que el dominio no depende de frameworks ni de tecnologías de infraestructura como FastAPI, SQLAlchemy o SMTP.
   - El tercero comprueba que los casos de uso no dependen directamente ni indirectamente de las tecnologías prohibidas.
-  
+
   La prueba de fuego permite verificar que import-linter detecta tanto las dependencias directas como las indirectas. Una vez eliminados los imports introducidos intencionadamente, los tres contratos vuelven a cumplirse.
 - **Evidencia de ejecución:** `docs/evidencias/lab2/E11a_20261228T141745Z.txt` y `docs/evidencias/lab2/E11b_20261228T141816Z.txt`.
