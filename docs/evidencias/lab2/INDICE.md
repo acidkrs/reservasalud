@@ -22,3 +22,5 @@
 | E12a | G0: Gitleaks bloquea un secreto | [E12a_20261228T152937Z.txt](E12a_20261228T152937Z.txt) | `b2f6eaa` |  |
 | E12b | G0: import-linter bloquea un import prohibido | [E12b_20261228T153002Z.txt](E12b_20261228T153002Z.txt) | `b2f6eaa` |  |
 | E14a | G1: Semgrep bloquea SQL construido con cadenas | [E14a_20261228T153401Z.txt](E14a_20261228T153401Z.txt) | `846f55c` |  |
+| E14b | G3: la fusión sin aprobación se rechaza | [E14b_20261228T153743Z.txt](E14b_20261228T153743Z.txt) | `7ccb364` |  |
+| E14c | G3: estado del PR sin aprobación | [E14c_20261228T153752Z.txt](E14c_20261228T153752Z.txt) | `7ccb364` |  |
